@@ -5,6 +5,8 @@ Desktop.ini
 
 # Editor and Office temporary files
 ~$*
+~*.tmp
+*.tmp
 *.swp
 *.swo
 
