@@ -5,7 +5,10 @@ $exports = @(
     "DailyKhata_Deliverable_3.docx"
 )
 
-$repoDir = (Get-Location).Path
+$scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+if (-not $scriptDir) { $scriptDir = (Get-Location).Path }
+$repoDir = Split-Path -Parent $scriptDir
+if (-not (Test-Path (Join-Path $repoDir "exports"))) { $repoDir = (Get-Location).Path }
 $exportsDir = Join-Path $repoDir "exports"
 
 Write-Output "Starting Microsoft Word COM Automation..."
