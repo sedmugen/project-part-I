@@ -22,6 +22,8 @@ Each file in this directory governs a specific domain of the project:
 | [`CANONICAL_TERMINOLOGY.md`](CANONICAL_TERMINOLOGY.md) | Vocabulary & Identity Register | Approved concept definitions, canonical persona profiles (P-01 to P-05), stakeholder classifications, and identifier rules. |
 | [`DECISION_LOG.md`](DECISION_LOG.md) | Historical & Active Decisions | Chronological record of architectural, scope, and editorial decisions (DEC-01 to DEC-20) and items pending field confirmation. |
 | [`CONSISTENCY_RULES.md`](CONSISTENCY_RULES.md) | Alignment & Compatibility Rules | Backward-compatibility requirements, cross-document invariants, change protocols, and pre-submission audit checklists. |
+| [`change_plan.md`](change_plan.md) | Defense Baseline Change Plan | Audit and change plan migrating legacy baselines to defense-ready Deliverables 1, 2, and 3. |
+| [`open_issues_for_team.md`](open_issues_for_team.md) | Field Verification Register | Open team items for field verification (e.g. Usman's age, consent forms, physical test artefacts). |
 
 ## How Contributors Should Use This Folder
 
