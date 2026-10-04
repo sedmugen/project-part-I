@@ -70,13 +70,31 @@ project-part-I/
 |   |-- CANONICAL_TERMINOLOGY.md Approved vocabulary and persona identities
 |   |-- DECISION_LOG.md          Chronological project decisions and confirmation items
 |   |-- CONSISTENCY_RULES.md     Cross-document consistency and precedence rules
-|   `-- reconstruction_work/     Supporting authoring and audit scripts
+|   |-- change_plan.md           Defense baseline change plan
+|   `-- open_issues_for_team.md  Field verification items
 |-- 01_Deliverable_1/            Deliverable 1 authoritative Markdown (D1.md) and task brief
 |-- 02_Deliverable_2/            Deliverable 2 authoritative Markdown (D2.md) and task brief
-|-- 03_Deliverable_3/            Deliverable 3 authoritative Markdown (D3.md), task brief and working artefacts
+|-- 03_Deliverable_3/            Deliverable 3 authoritative Markdown (D3.md) and task brief
+|-- 04_Proposal/                 Consolidated proposal document and competitive analysis
+|   |-- README.md                Proposal directory guide
+|   |-- Proposal_Document.md     Print-ready comprehensive FYP-I proposal document
+|   `-- competitive_analysis.md  Competitor feature comparison and positioning analysis
+|-- 05_Defense_Presentation/     Presentation deck and defense preparation
+|   |-- README.md                Presentation guide and slide specifications
+|   |-- DailyKhata_Presentation.pptx 16:9 widescreen presentation deck
+|   |-- approved_slide_plan.md   Approved 10-slide architectural plan and script
+|   `-- panel_prep.md            Defense checklist, speaking order, and 20 hard Q&As
+|-- scripts/                     Utility and document generation scripts
+|   |-- README.md                Script catalog and execution instructions
+|   |-- generate_presentation.py PowerPoint generator using python-pptx
+|   |-- generate_docx_exports.py DOCX export generator from Markdown deliverables
+|   `-- refresh_docx.ps1         Word COM field updater and PDF exporter
+|-- exports/                     Generated DOCX deliverables
+|-- assets/                      Logos and brand assets
 |-- archive/                     Archived exports and historical records
 |   |-- historical-submissions/  Original submitted DOCX/PDF files
 |   |-- old-docx/                Earlier reconstructed and submission-edition DOCX files
+|   |-- pre-change-plan/         Pre-change-plan deliverable backups
 |   `-- superseded-governance/   Superseded governance DOCX files
 |-- References/                  Local reference directory
 |-- .github/                     Pull request template
@@ -89,11 +107,11 @@ project-part-I/
 `-- .gitattributes
 ```
 
-Git does not retain empty directories, so `References/` will appear in clones only when it contains tracked material. Existing `reconstruction_work/` and `requirements_work/` directories contain authoring scripts, audits and rendered review artefacts. They are supporting material, not application source or submission deliverables.
+Git does not retain empty directories, so `References/` will appear in clones only when it contains tracked material.
 
 ## Project Part I documentation
 
-Start with current governance, then read D1, D2 and D3 in order.
+Start with current governance, then read D1, D2 and D3 in order, followed by the integrated proposal and defense presentation materials.
 
 | Document | Purpose |
 | --- | --- |
@@ -105,6 +123,10 @@ Start with current governance, then read D1, D2 and D3 in order.
 | [D1: Target Market & Audience Analysis](01_Deliverable_1/D1.md) | Intended users, problems and project foundation |
 | [D2: Problem Identification, Stakeholder Identification & Requirement Elicitation](02_Deliverable_2/D2.md) | Evidence, stakeholders and derived requirement candidates |
 | [D3: Requirements Specification](03_Deliverable_3/D3.md) | Business, functional and non-functional requirements, traceability and proposed acceptance criteria |
+| [Proposal Document](04_Proposal/Proposal_Document.md) | Consolidated print-ready FYP-I proposal document covering all five panel scoring areas |
+| [Competitive Analysis](04_Proposal/competitive_analysis.md) | Feature-by-feature parity matrix and competitor positioning against 5 apps |
+| [Presentation Deck](05_Defense_Presentation/DailyKhata_Presentation.pptx) | 16:9 widescreen defense presentation with embedded speaker notes |
+| [Panel Defense Preparation Guide](05_Defense_Presentation/panel_prep.md) | Speaking order, props checklist, and top 20 difficult defense questions |
 
 Historical v1.0 governance and original submission files are preserved in `archive/` for provenance. Use the authoritative Markdown documents linked above when interpreting reconciled scope. Archived files must not override current Markdown. A document version or baseline label does not establish supervisor approval.
 
