@@ -86,13 +86,36 @@ Everyone starts at the same time after the quick alignment check. Nobody waits f
 
 **Rule for avoiding file conflicts:** On shared target files (`docs/USE_CASES_AND_USER_STORIES.md` and `docs/UI_UX_DESIGN.md`), each member writes only their own numbered section (or saves their own draft file on their branch, which Saad pastes into the combined file during merge).
 
+### 4.1 Simple Git Steps for Deliverable 4 (Copy-Paste)
+
+Everyone uses their own branch from the Section 3 table (`docs/d4-srs-and-stories`, `docs/d4-use-cases`, `docs/d4-data-and-admin-ui` or `docs/d4-user-prototype`). Run each command on its own line:
+
+```text
+git checkout develop
+git pull origin develop
+git checkout -b <your-branch>
+```
+
+After completing your files:
+
+```text
+git status
+git add <your-file>
+git commit -m "docs: <short summary>"
+git push -u origin <your-branch>
+```
+
+Once your branch is pushed, open a Pull Request targeting `develop` (`base: develop` <- `compare: <your-branch>`) on GitHub. **Do not merge it yourself:** Saad merges all four branches cleanly into `develop` during the Sunday 4:00 pm to 8:00 pm integration window so nobody has to deal with merge conflicts alone.
+
+See [`../CONTRIBUTING.md`](../CONTRIBUTING.md) for the full Git cheat sheet, VS Code and GitHub Desktop steps, and safe recovery tips.
+
 ---
 
 ## 5. Project Status Checklist (Done vs Remaining)
 
 ### Already Done
 
-- [x] Shared Git repository (`project-part-I`) created with `main` branch and repository guides (`README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `LICENSE`, `.github/pull_request_template.md`).
+- [x] Shared Git repository (`project-part-I`) created with `main` and local `develop` branches and repository guides (`README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `LICENSE`, `.github/pull_request_template.md`).
 - [x] Superseded legacy deliverables removed and the three v1.0 base documents added in `guide/` (`APP_OVERVIEW.md`, `DOCUMENTATION_INDEX.md`, `DOCUMENTATION_STANDARD.md`).
 - [x] Empty `docs/` folder created for Deliverable 4 and later documents, and BNU logos placed in `assets/bnu-logo/`.
 - [x] Pre-locked Use Case table (`UC-001` to `UC-023`) and Screen table (`SC-001` to `SC-017`) defined in Section 6 of this plan so everyone can work in parallel.
@@ -100,6 +123,7 @@ Everyone starts at the same time after the quick alignment check. Nobody waits f
 ### Quick Team Alignment (All Four: Friday 25 December, by 5:00 pm)
 
 - [ ] Each member reads `guide/APP_OVERVIEW.md`, `guide/DOCUMENTATION_STANDARD.md` and `guide/DOCUMENTATION_INDEX.md`.
+- [ ] Repository owner pushes `develop` to GitHub (`git push -u origin develop`) and enables branch protection on `main` (require pull request and at least 1 approval; block direct pushes, force pushes and deletion).
 - [ ] Team reviews the 14 choices in Section 21 of `guide/APP_OVERVIEW.md`. If any rule changes, update `guide/APP_OVERVIEW.md` first before anyone starts drafting.
 - [ ] Team confirms the pre-locked `UC-001` to `UC-023` and `SC-001` to `SC-017` tables in Section 6 (and approves logging `SC-001` to `SC-017` in `docs/DECISIONS_LOG.md`, since `guide/DOCUMENTATION_STANDARD.md` does not define screen codes).
 - [ ] Zainab and Saad create one shared Figma file with two separate pages: **User App (Android 360px)** and **Admin Dashboard (Desktop)**.
@@ -323,7 +347,7 @@ Each package below is self-contained. Follow your own section without waiting on
 
 **Window:** Sunday 27 December, 4:00 pm to 8:00 pm.
 
-1. Pull all four branches (`docs/d4-srs-and-stories`, `docs/d4-use-cases`, `docs/d4-data-and-admin-ui`, `docs/d4-user-prototype`) and assemble the four Deliverable 4 files in `docs/`:
+1. Review and merge the four Deliverable 4 pull requests (`docs/d4-srs-and-stories`, `docs/d4-use-cases`, `docs/d4-data-and-admin-ui`, `docs/d4-user-prototype`) into **`develop`**, assemble the four combined files in `docs/`, and then delete the four merged task branches:
    - `docs/SRS.md` (from Aleeza)
    - `docs/USE_CASES_AND_USER_STORIES.md` (Khadijah's Section 1 + Aleeza's Section 2)
    - `docs/DATA_AND_DATASETS.md` (from Saad)
@@ -343,7 +367,7 @@ Each package below is self-contained. Follow your own section without waiting on
    - Approved software development process model (and increment mapping)
    - Any changes confirmed during the Section 21 review of `guide/APP_OVERVIEW.md`
 5. Ensure every file in `docs/` starts with a standard metadata table (Version, Date, Status, Authors) and lists all open `TO BE DECIDED` questions together.
-6. After team sign-off on the merged Markdown, convert to Word or PDF following Section 8 of `guide/DOCUMENTATION_STANDARD.md` (A4 portrait, Times New Roman 12 pt, cover page using `assets/bnu-logo/`, document control, Table of Contents, captions and page numbers, or university rules if different).
+6. After the Section 9 cross-review passes on `develop`, open a milestone Pull Request from `develop` into protected `main` (`base: main` <- `compare: develop`), obtain team approval, merge to `main` (keeping `develop`), and convert the approved Markdown to Word or PDF following Section 8 of `guide/DOCUMENTATION_STANDARD.md` (A4 portrait, Times New Roman 12 pt, cover page using `assets/bnu-logo/`, document control, Table of Contents, captions and page numbers, or university rules if different).
 
 ---
 

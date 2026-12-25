@@ -116,7 +116,7 @@ After the team selects the technology stack and records decisions in `docs/DECIS
 
 ## Contribution workflow and documentation rules
 
-- Use a short-lived task branch from `main`, open a pull request using [`.github/pull_request_template.md`](.github/pull_request_template.md), and obtain approval from at least one teammate before merging. Do not commit feature work directly to `main` or force push shared branches. This is a team workflow agreement and does not claim GitHub branch protection is configured.
+- Create short-lived task branches from `develop`, open pull requests targeting `develop` using [`.github/pull_request_template.md`](.github/pull_request_template.md), and obtain approval from at least one teammate before merging. Promote completed, reviewed milestones from `develop` into protected `main` via pull request (do not commit directly to `main`, delete `develop`, or force push shared branches; branch protection is configured by the repository owner on GitHub).
 - Write in simple British English, use the fixed DailyKhata terminology, and do not use em dash characters (`U+2014`).
 - Use the approved requirement and artefact codes from [`guide/DOCUMENTATION_STANDARD.md`](guide/DOCUMENTATION_STANDARD.md): `BR-###`, `FR-[AREA]-###`, `NFR-[QUALITY]-###`, `UC-###`, `US-###` and `TC-###`.
 - For product changes, update [`guide/APP_OVERVIEW.md`](guide/APP_OVERVIEW.md) first, record the change in `docs/DECISIONS_LOG.md`, and then update affected documents and `docs/TRACEABILITY_MATRIX.md`.

@@ -24,28 +24,111 @@ To change product scope, rules or limits, follow Section 9 of [`guide/DOCUMENTAT
 
 ## Branches and commits
 
-Start from an up-to-date `main` and create one short-lived branch per task using lowercase words separated by hyphens:
+This team uses a **Two-Branch Workflow** (`main` + `develop` + short-lived task branches):
+
+- **`main` (protected):** Submission and release baseline. Accepts changes only through a pull request from `develop` once a full deliverable or milestone is integrated and reviewed. Nobody commits or pushes directly to `main`.
+- **`develop`:** Shared team integration branch. Every day-to-day task branch starts from `develop` and merges back into `develop` via pull request. Never delete `develop`.
+
+Teammates still keep Git simple: only ever branch from and open pull requests into `develop`. There are no long-lived personal branches, no rebasing and no force pushing.
+
+Start from an up-to-date `develop` and create one short-lived branch per task using lowercase words separated by hyphens:
 
 - `docs/<short-description>` for documentation, for example `docs/12-srs-requirements`
 - `feat/<short-description>` for implementation, for example `feat/receipt-review`
 - `fix/<short-description>` for corrections
 - `chore/<short-description>` for repository maintenance
 
-Issue numbers are optional. Do not put personal information in branch names. Do not commit feature work directly to `main`, force push shared branches or rewrite another contributor's history. If a branch falls behind, merge the latest `main` into it and resolve conflicts with the affected author.
+Issue numbers are optional. Do not put personal information in branch names. Do not commit feature work directly to `main` or `develop`, force push shared branches or rewrite another contributor's history. If a branch falls behind, merge the latest `develop` into it and resolve conflicts with the affected author.
 
 Make small, logically grouped commits with concise, imperative messages in plain British English and without em dash characters, for example `docs: add initial SRS draft` or `feat: implement receipt review screen`. Do not mix unrelated edits or generated binary submissions with behaviour changes.
 
 Before committing, inspect `git status`, stage named files explicitly, and review `git diff --cached`. Never commit credentials, private data or another teammate's unrelated local changes.
 
+### Copy-paste Git cheat sheet (5 steps for every task)
+
+Run each command on its own line (this works in Windows PowerShell, Git Bash, macOS and Linux). Replace `docs/your-task-name` and `<file-path>` with your own values.
+
+1. Update `develop`:
+
+```text
+git checkout develop
+git pull origin develop
+```
+
+2. Create a task branch:
+
+```text
+git checkout -b docs/your-task-name
+```
+
+3. Check, stage and commit your changes:
+
+```text
+git status
+git add <file-path>
+git diff --cached
+git commit -m "docs: short imperative summary"
+```
+
+4. Push your branch to GitHub:
+
+```text
+git push -u origin docs/your-task-name
+```
+
+5. Open a Pull Request on GitHub (`base: develop` <- `compare: docs/your-task-name`), fill in [`.github/pull_request_template.md`](.github/pull_request_template.md), and request review from a teammate. After approval, click **Merge pull request** (normal merge commit) and then **Delete branch**.
+
+**Prefer a visual app?** VS Code Source Control and GitHub Desktop follow the exact same 5 steps: switch to `develop`, pull, create a new branch, commit your changes, publish the branch, and open a Pull Request targeting `develop` on GitHub.
+
+### Safe recovery tips (common mistakes)
+
+- **Edited files while still on `develop` or `main` (not committed yet):** Run the command below to move your uncommitted changes safely onto a new task branch:
+
+```text
+git checkout -b docs/your-task-name
+```
+
+- **Branch is behind `develop` or has a merge conflict:** Run these commands to bring the latest `develop` into your branch, fix the conflict markers with the affected teammate, then save and push:
+
+```text
+git checkout develop
+git pull origin develop
+git checkout docs/your-task-name
+git merge develop
+```
+
+After resolving conflicts:
+
+```text
+git add <resolved-file>
+git commit
+git push
+```
+
+- **Clean up locally after your PR is merged:**
+
+```text
+git checkout develop
+git pull origin develop
+git branch -d docs/your-task-name
+```
+
 ## Pull requests and review
 
-1. Push your task branch and open a pull request targeting `main` using [`.github/pull_request_template.md`](.github/pull_request_template.md). Use a draft pull request for early feedback.
+1. Push your task branch and open a pull request targeting `develop` using [`.github/pull_request_template.md`](.github/pull_request_template.md). Use a draft pull request for early feedback.
 2. Request review from at least one other team member. Rotate reviewers across the four-person team so everyone shares context. Authors must not approve their own pull request.
 3. For high-risk areas, request a second teammate's review when available: authentication and User account isolation, double-entry bookkeeping and bill-total reconciliation, **Personal Money Assistant** read-only and grounding boundaries, and **Admin Dashboard** privacy and k-anonymity controls.
 4. Resolve review comments and merge conflicts, and record manual checks explicitly while no automated checks exist. Ask reviewers to recheck substantive changes made after approval.
 5. Merge with a normal merge commit after approval, then delete the completed task branch.
 
-Treating `main` as protected is a team agreement and does not imply that GitHub branch protection is configured. Keep discussions constructive and follow [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+**Milestone merges from `develop` to `main`:** When a full deliverable or milestone on `develop` passes team cross-review, open a pull request targeting `main` (`base: main` <- `compare: develop`), get team approval, and merge with a normal merge commit. **Do not delete `develop`.**
+
+Keep discussions constructive and follow [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+
+**GitHub branch protection settings (for the repository owner):** Configure these rules in GitHub under **Settings > Branches** or **Settings > Rules > Rulesets** (this document does not claim they are already active until configured):
+
+- **`main` (required):** Require a pull request before merging (blocks direct pushes), require at least 1 approval (dismiss stale approvals when new commits are pushed), and block force pushes and deletion of `main`.
+- **`develop` (recommended):** Require a pull request before merging (with at least 1 approval), and block force pushes and deletion of `develop`.
 
 ## Documentation workflow and standards
 
