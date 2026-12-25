@@ -30,7 +30,7 @@ Start with the three base documents in `guide/`:
 | [`guide/APP_OVERVIEW.md`](guide/APP_OVERVIEW.md) | Sole source of truth for what DailyKhata is and does, including roles, features, privacy rules, technology candidates, risks and build order |
 | [`guide/DOCUMENTATION_INDEX.md`](guide/DOCUMENTATION_INDEX.md) | Catalogue of all 20 planned documents (16 Must Have, 3 Good to Have, 1 Only If Needed), writing order, and SRS (16 activities) and SDS (10 activities) marking-sheet mapping |
 | [`guide/DOCUMENTATION_STANDARD.md`](guide/DOCUMENTATION_STANDARD.md) | Writing rules, British English, fixed terms, evidence rules, requirement codes, diagram conventions, submission formatting, change control and completion checklist |
-| [`guide/DailyKhata_Deliverable_4_Team_Work_Plan.md`](guide/DailyKhata_Deliverable_4_Team_Work_Plan.md) | Deliverable 4 team work plan covering ownership, phases, use cases, prototype screens and hand-off rules |
+| [`guide/TEAM_PLAN.md`](guide/TEAM_PLAN.md) | Deliverable 4 team work plan covering ownership, phases, use cases, prototype screens and hand-off rules |
 
 The `docs/` directory is currently empty and is reserved for the 18 remaining planned documents listed in the index (starting with `docs/AI_CONTEXT.md` if used, `docs/DECISIONS_LOG.md`, `docs/SRS.md` and `docs/TRACEABILITY_MATRIX.md`). If any future document disagrees with [`guide/APP_OVERVIEW.md`](guide/APP_OVERVIEW.md), update that document or follow the change process in [`guide/DOCUMENTATION_STANDARD.md`](guide/DOCUMENTATION_STANDARD.md).
 
@@ -96,7 +96,7 @@ project-part-I/
 |   |-- APP_OVERVIEW.md                  Sole source of truth for product scope and rules
 |   |-- DOCUMENTATION_INDEX.md           20-document index, writing order and marking-sheet map
 |   |-- DOCUMENTATION_STANDARD.md        Writing, coding, diagram, submission and review rules
-|   `-- DailyKhata_Deliverable_4_Team_Work_Plan.md  Deliverable 4 ownership, phases and hand-off plan
+|   `-- TEAM_PLAN.md                     Deliverable 4 ownership, phases and hand-off plan
 |-- CODE_OF_CONDUCT.md                   Team and contributor conduct expectations
 |-- CONTRIBUTING.md                      Branching, review, documentation and testing workflow
 |-- LICENSE                              MIT License
