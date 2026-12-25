@@ -1,63 +1,85 @@
 # Contributing to DailyKhata
 
-This repository supports a four-person university FYP team. Keep changes focused, reviewable and consistent with the [README](README.md), current governance and D3 requirements.
+This repository supports a four-person BS Computer Science Final Year Project team at Beaconhouse National University (2026-2027). Keep changes focused, accurate and consistent with the three base documents in `guide/`:
 
-## Plan and coordinate
+- [`guide/APP_OVERVIEW.md`](guide/APP_OVERVIEW.md) (sole source of truth for product scope and rules)
+- [`guide/DOCUMENTATION_INDEX.md`](guide/DOCUMENTATION_INDEX.md) (document catalogue, writing order and marking-sheet map)
+- [`guide/DOCUMENTATION_STANDARD.md`](guide/DOCUMENTATION_STANDARD.md) (writing, coding, diagram, submission and review rules)
 
-Create or use a GitHub issue for a substantive task. State the expected result, an owner, relevant requirement IDs and a short acceptance checklist. Agree ownership in the team before overlapping work. Small spelling or link fixes can be explained directly in a pull request.
+## Plan and control scope
 
-Use the existing priorities to plan work. A Must Have capability must not depend on an optional feature. Discuss architecture or scope changes before implementation; follow the Decision Log process for changes to the baseline and involve the supervisor where academic review is required.
+Create or use a GitHub issue for substantive work. State the goal, owner, relevant document or requirement codes, and a short acceptance checklist. Small spelling, formatting or link fixes can be described directly in a pull request.
+
+Respect the priority levels defined in [`guide/DOCUMENTATION_STANDARD.md`](guide/DOCUMENTATION_STANDARD.md): **Must Have**, **Should Have**, **Could Have**, **Future Scope** and **Out of Scope**. A Must Have feature must not depend on an Optional feature.
+
+Do not invent features or guess missing product facts. If something is unclear or missing, ask the team, or write `TO BE DECIDED: <question>` until it is resolved. Label any unapproved technical choice (such as a framework or database) as **Proposed**.
+
+To change product scope, rules or limits, follow Section 9 of [`guide/DOCUMENTATION_STANDARD.md`](guide/DOCUMENTATION_STANDARD.md):
+
+1. Update [`guide/APP_OVERVIEW.md`](guide/APP_OVERVIEW.md) first.
+2. Record the change, reason and date in `docs/DECISIONS_LOG.md`.
+3. Update every affected document and `docs/TRACEABILITY_MATRIX.md`.
+4. Raise the version number (`1.0` to `1.1` for a small fix, `1.0` to `2.0` for a major change).
+5. Obtain peer review in Git before marking a document **Approved**. Involve the supervisor (Nouman Ali) when academic or major scope decisions are required.
 
 ## Branches and commits
 
-Start from an up-to-date `main` and use one short-lived branch per task. Use lowercase words separated by hyphens:
+Start from an up-to-date `main` and create one short-lived branch per task using lowercase words separated by hyphens:
 
-- `feat/<short-description>` for implementation, for example `feat/receipt-review`.
-- `fix/<short-description>` for corrections.
-- `docs/<short-description>` for documentation.
-- `chore/<short-description>` for repository maintenance.
+- `docs/<short-description>` for documentation, for example `docs/12-srs-requirements`
+- `feat/<short-description>` for implementation, for example `feat/receipt-review`
+- `fix/<short-description>` for corrections
+- `chore/<short-description>` for repository maintenance
 
-Include an issue number if useful, such as `docs/12-requirements-links`. Avoid personal information in branch names. Do not commit feature work directly to `main`, force push shared branches or rewrite another contributor's history. If a branch falls behind, merge the latest `main` into it and resolve conflicts with the affected author.
+Issue numbers are optional. Do not put personal information in branch names. Do not commit feature work directly to `main`, force push shared branches or rewrite another contributor's history. If a branch falls behind, merge the latest `main` into it and resolve conflicts with the affected author.
 
-Make small, logically grouped commits. Use concise, imperative messages such as `docs: clarify receipt review scope` or `feat: add expense draft review`. Explain the reason and relevant IDs in the commit body when useful. Do not bundle formatting, generated artefacts and unrelated behaviour changes together.
+Make small, logically grouped commits with concise, imperative messages in plain British English and without em dash characters, for example `docs: add initial SRS draft` or `feat: implement receipt review screen`. Do not mix unrelated edits or generated binary submissions with behaviour changes.
 
-Inspect `git status` and the diff before staging. Stage named files or selected changes, then review `git diff --cached` before committing. Never include another team member's unrelated local work, credentials or private data.
+Before committing, inspect `git status`, stage named files explicitly, and review `git diff --cached`. Never commit credentials, private data or another teammate's unrelated local changes.
 
 ## Pull requests and review
 
-1. Push your task branch and open a pull request targeting `main`. Use a draft pull request for early feedback.
-2. Describe the problem, change, related issue and requirement IDs, validation performed, and known limitations. Use the repository's pull request template.
-3. Request review from at least one other team member. Rotate reviewers so knowledge is shared across the four-person team; authors must not approve their own work.
-4. Reviewers check scope, correctness, privacy, documentation consistency and testing evidence. For changes to account isolation, financial totals or assistant access, request a second teammate's review when available.
-5. Resolve comments and conflicts, and pass all applicable checks. If no automated checks exist, record manual checks explicitly. Ask the reviewer to recheck substantive changes made after approval.
-6. Merge only after another team member approves the final changes. Use a normal merge commit to preserve the reviewed history, then remove the completed task branch when it is no longer needed.
+1. Push your task branch and open a pull request targeting `main` using [`.github/pull_request_template.md`](.github/pull_request_template.md). Use a draft pull request for early feedback.
+2. Request review from at least one other team member. Rotate reviewers across the four-person team so everyone shares context. Authors must not approve their own pull request.
+3. For high-risk areas, request a second teammate's review when available: authentication and User account isolation, double-entry bookkeeping and bill-total reconciliation, **Personal Money Assistant** read-only and grounding boundaries, and **Admin Dashboard** privacy and k-anonymity controls.
+4. Resolve review comments and merge conflicts, and record manual checks explicitly while no automated checks exist. Ask reviewers to recheck substantive changes made after approval.
+5. Merge with a normal merge commit after approval, then delete the completed task branch.
 
-Treat `main` as protected by team agreement. This document does not configure or claim GitHub branch protection. Keep discussion constructive and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Treating `main` as protected is a team agreement and does not imply that GitHub branch protection is configured. Keep discussions constructive and follow [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
-## Requirements and documentation
+## Documentation workflow and standards
 
-Use the current documents linked from the README. D3 defines formal `BR-###`, `FR-GROUP-###` and `NFR-GROUP-###` IDs. For example, receipt correction work can reference `SC-07` and `FR-REVIEW-002`; account isolation work can reference `FR-AUTH-004` and `NFR-SEC-003`. Use only IDs that exist and apply to the change. Preserve D2 `EV` and `DR` source links where relevant. Mark a repository-only change as not applicable rather than inventing a requirement.
+Write project documents in Markdown inside `docs/`, one document at a time, in the order listed in [`guide/DOCUMENTATION_INDEX.md`](guide/DOCUMENTATION_INDEX.md) (starting with `docs/AI_CONTEXT.md` if used, `docs/DECISIONS_LOG.md`, `docs/SRS.md` and `docs/TRACEABILITY_MATRIX.md`).
 
-Never reuse retired IDs or silently change priorities. A baseline change must record the old and new decision, reason, authority and affected IDs in the Decision Log, then update affected documents and repeat consistency checks. Keep historical versions intact.
+Follow [`guide/DOCUMENTATION_STANDARD.md`](guide/DOCUMENTATION_STANDARD.md) for every document:
 
-Write in British English, use canonical terms such as Chart of Accounts and AI Financial Assistant, and avoid em dash characters. Separate reported evidence, team analysis, proposed behaviour and validated results. Do not invent interview findings, performance results, submission dates or supervisor approval.
-
-For Word deliverables, agree one editor per file at a time because binary changes cannot be merged reliably. Follow the existing Documentation Standard, maintain version and revision information, refresh document fields, and inspect rendered pages. Include a concise change summary and, when useful, a sanitised PDF preview in the pull request. Check links, tables, requirement references and cross-document consistency before requesting review.
+- **Requirement and artefact codes:** Use `BR-###`, `FR-[AREA]-###` (`AUTH`, `ENTRY`, `OCR`, `CAT`, `COA`, `LEDGER`, `PRICE`, `BUD`, `BILL`, `AI`, `ADMIN`, `ANLY`, `PRIV`, `LOC`, `EXP`), `NFR-[QUALITY]-###` (`SEC`, `PERF`, `USAB`, `COMP`, `REL`), `UC-###`, `US-###` and `TC-###`. Never reuse or renumber codes; mark removed items as `Removed`. For repository-only changes, state not applicable rather than inventing a code.
+- **Language and formatting:** Use simple British English, keep sentences clear and plain, use the fixed canonical terms (`DailyKhata`, `User`, `Admin`, `Admin Dashboard`, `Personal Money Assistant`, `Chart of Accounts`, `Product Ledger`, `Upcoming bill`, `Available to spend`, `Draft`, `PKR`, `Rs.`, `Ration`, `Food`), and never use em dash characters (`U+2014`).
+- **Truth and evidence:** Separate research findings, participant quotes, team analysis, requirements, proposed designs and test results. Never invent interviews, quotes, survey percentages, competitor claims or measured results. Example personas are not real participants.
+- **Diagrams:** Use Mermaid by default, or PlantUML when Mermaid cannot represent a diagram type accurately (such as a UML use case diagram). Give every diagram and table a title and explanation, and match names across text and diagrams.
+- **Word and PDF submissions:** Convert only after Markdown content is approved, following Section 8 of [`guide/DOCUMENTATION_STANDARD.md`](guide/DOCUMENTATION_STANDARD.md) and any superseding university rules. Agree one editor per binary `.docx` file at a time because Word files cannot be merged reliably.
+- **AI-assisted drafting:** Supply the three base files in `guide/` and follow Section 2 of [`guide/DOCUMENTATION_STANDARD.md`](guide/DOCUMENTATION_STANDARD.md). Verify every fact, number, code and link before opening a pull request, and disclose AI assistance where required by university policy.
 
 ## Validation and testing
 
-At the current documentation stage, check spelling, links, scope, requirement IDs and the absence of em dash characters. Confirm that unrelated deliverables and historical sources remain unchanged. No application test suite exists yet.
+At the current documentation stage, no application code or automated test suite exists. Before requesting review on a document, complete the checks in Section 10 of [`guide/DOCUMENTATION_STANDARD.md`](guide/DOCUMENTATION_STANDARD.md):
 
-Once implementation begins:
+- Every feature, number and limit matches [`guide/APP_OVERVIEW.md`](guide/APP_OVERVIEW.md), with nothing added or omitted.
+- No invented facts remain, and open questions use `TO BE DECIDED: <question>`.
+- Nothing is described as built, tested or measured without evidence in the repository.
+- Writing uses simple British English, fixed terms and zero em dash characters (`U+2014`).
+- Codes follow the standard with no duplicates, links resolve and diagrams display properly.
 
-- Document repeatable build, lint and test commands in the README and run checks relevant to each change.
-- Link behavioural tests to D3 requirements and acceptance scenarios. Add regression coverage for bug fixes and describe any checks that could not run.
-- Verify receipt review and manual fallback, account isolation, consistent totals after edits or deletion, comparable product prices and assistant access boundaries as those workflows are implemented.
-- Use synthetic or anonymised fixtures. Keep live credentials, real financial records and participant data out of fixtures, logs and screenshots.
-- Report the device, data and conditions for performance or usability checks. Proposed D3 targets are not validated results until measured; disclose mocked services and other limits.
+Once technology choices are recorded in `docs/DECISIONS_LOG.md` and implementation begins:
 
-## Sensitive information and licensing
+- Document repeatable setup, build, lint and test commands in `docs/SETUP_AND_CODING_GUIDE.md` and [`README.md`](README.md).
+- Link test cases (`TC-###`) to SRS requirements in `docs/TESTING_PLAN.md` and `docs/TRACEABILITY_MATRIX.md`.
+- Verify key workflows: draft-first review and manual fallback, double-entry balance and exact totals after edits or deletion, User account isolation, budget and **Available to spend** calculations, **Product Ledger** unit comparisons, **Personal Money Assistant** read-only grounding, and **Admin Dashboard** privacy rules (isolated database account, `403 Forbidden` on personal endpoints, k-anonymity of at least 10 users and 20 purchases with a floor of 5, complementary suppression, rounding, immutable audit log and 24-hour deletion propagation).
+- Use synthetic or anonymised fixtures only, and clearly label synthetic Admin demos as **Synthetic Demo Mode**.
+- Report the device, dataset and conditions for OCR (20-receipt test set), AI (3 repeated calculation runs), load (10 accounts with 1,000 expenses each) and usability (5-user trial) checks. Disclose mocked services and never present targets as measured results.
 
-Report vulnerabilities through [SECURITY.md](SECURITY.md), not public issue details. Use local configuration for secrets and commit only sanitised examples. Ignore rules help prevent mistakes but do not replace a diff review.
+## Security, privacy and licensing
 
-Contribute only material you have permission to share. Original contributions are made under the repository's [MIT License](LICENSE). Preserve third-party notices, cite external sources and do not treat teaching materials as project-authored work. Disclose AI assistance where required by university policy and verify its output before submission.
+Report security or privacy concerns privately through [`SECURITY.md`](SECURITY.md), never in public issue details. Store local secrets in `.env` (ignored by `.gitignore`) and commit only sanitised `.env.example` templates. Ignore rules help reduce mistakes but do not replace inspecting `git diff --cached`.
+
+Contribute only material you have permission to share. Original contributions are made under the repository's [MIT License](LICENSE). Preserve third-party notices, cite external sources with link and date checked, and respect institutional assets such as the university logos in `assets/bnu-logo/`.
